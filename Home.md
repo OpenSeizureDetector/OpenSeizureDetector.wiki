@@ -15,5 +15,5 @@ Each of the technologies that have potential as fit detectors have their own dir
 1. Audio
 1. Kinect (depth camera)
 1. Fitbit (activity tracker)
-1. Pebble (smart watch)
+1. (Pebble (smart watch))[https://github.com/jones139/OpenSeizureDetector/wiki/Pebble-Version#pebble-smart-watch-version]
 
