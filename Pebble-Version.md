@@ -1,11 +1,11 @@
 # Pebble Smart Watch Version
-The (Pebble)[http://getpebble.com] smart watch looks like a very promising candidate to use for an accelerometer based seizure detector.
+The [Pebble](http://getpebble.com) smart watch looks like a very promising candidate to use for an accelerometer based seizure detector.
 It has a built in accelerometer, rechargeable battery, bluetooth radio, buzzer and display, which should be plenty for what I need, and it all comes in a wrist watch sized package.
 
-Most importantly the manufacturer provides a software development kit and quite a lot of documentation to allow you to write your own software for the device, so I should be able to port my (arduino proof of concept accelerometer based fit detector)[http://jones139.github.io/OpenSeizureDetector/meta/2014/02/21/Accelerometer_Version/] to the Pebble to be more of a 'production' device.
+Most importantly the manufacturer provides a software development kit and quite a lot of documentation to allow you to write your own software for the device, so I should be able to port my [arduino proof of concept accelerometer based fit detector](http://jones139.github.io/OpenSeizureDetector/meta/2014/02/21/Accelerometer_Version/) to the Pebble to be more of a 'production' device.
 
 # Software Development for Pebble
-1.  Install the (Pebble SDK)[http://developer.getpebble.com/sdk/] (there is a cloud based sdk too, but I am old fashioned and like to run the compiler on my own computer...).
+1.  Install the [Pebble SDK](http://developer.getpebble.com/sdk/) (there is a cloud based sdk too, but I am old fashioned and like to run the compiler on my own computer...).
 1.  Install the Pebble App on your Android Phone, and pair it with the Pebble - this is because the installation tool talks to the phone, rather than the pebble directly (I haven't managed to get direct bluetooth comms to the Pebble working).
 1.  Create a new project and skelleton app with 'pebble new-project <project name>' - creates a directory structure for the project, and produces a simple demo skeleton app.
 1.  Compile it with 'pebble build'
