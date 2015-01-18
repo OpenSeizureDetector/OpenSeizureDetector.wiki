@@ -17,8 +17,30 @@ Most importantly the manufacturer provides a software development kit and quite 
 ![](https://raw.githubusercontent.com/jones139/OpenSeizureDetector/master/pebble_version/screenshot_1.png)
 
 # Next Steps
+1.  Design a suitable sampling arrangement to give us the frequency range and resolution we need (see below)
 1.  Get it to collect accelerometer data time series for a specified period (by appending collected samples to a buffer).
 2.  Find a suitable FFT library to do fourier transforms (the one in my Arduino version used AVR assembly language so won't work!).
 3.  Port the detection logic from the arduino one to this version to see how it works.
 4.  Sort out a way of raising alarms - initial version may use an arduino mobile phone because the Pebble SDK is set up to do that.
 5.  Try to persuade Benjamin to wear it....
+
+
+# Sampling System Design
+Based on a handy FFT summary by [National Instruments](http://zone.ni.com/reference/en-XX/help/372416B-01/svtconcepts/fft_funda/).
+
+## Frequency Resolution
+The frequency resolution (frequency range covered by each fft output data point) is 1/T, where T is the sample acquisition time.   
+
+This means if we collect samples for 1 sec, our output will be in 1Hz steps.   If we collect for 10 sec we will have 0.1Hz steps.   For this application, to collect seizure type movements, 1Hz is probably enough, but if we want to detect breathing movements too, we probably want higher resolution so that we can detect sub 1Hz frequency movements.
+
+So, if we have enough memory, we will collect 10 seconds worth of data into a rolling buffer, but analyse it every second while we are testing to see what we can detect.
+
+## Maximum Frequency
+The maximum frequency detectable by FFT f_max is 1/fs, where fs is the sampling frequency.  On the pebble we have three frequencies to choose from:
+* 10 Hz - this would give f_max = 5 Hz.   I suspect this is not good enough - I think a tonic-clonic seizure will give us movement in the 5-10 Hz range.
+* 25 Hz - would give f_max = 12.5 Hz - this will probably be good enough for us, but if some human movement is over 12.5 Hz, we will get artifacts appearing in the lower frequency bins, which may confuse us.
+* 100 Hz - would give f_max = 50 Hz - definitely more than the sort of frequencies I am looking for, so little risk of getting artifacts in the lower frequency bins, but 10 sec of data at 100 Hz = 1000 data points - not sure how much memory we have on the Pebble, so this may be beyond its capability.
+
+
+## Design Summary
+Collect data for 10 seconds.   Ideally use 100 Hz sampling frequency, but if this proves to be too memory intensive, fall back to 25 Hz sampling frequency, which will probably be ok.
