@@ -11,6 +11,19 @@ Most importantly the manufacturer provides a software development kit and quite 
 1.  Compile it with 'pebble build'
 1.  Install to phone with 'pebble install --phone 192.168.1.175'  (the ip address will of course vary - needs to be the ip address of your phone on your local network.
 
+## Direct Bluetooth Connection
+It is possible to use a direct bluetooth connection to the pebble rather than going via the phone.  To do this you need to pair your computer with the pebble:
+> sudo bluez-simple-agent hci0 00:17:e9:dc:e9:af       [Obviously MAC address will be different!]
+
+>  sudo bluez-test-device trusted 00:17:E9:dc:e9:af yes
+
+>  sudo /etc/init.d/bluetooth restart
+
+After this you can install apps directly to the pebble using
+
+>   pebble install --pebble_id 00:17:E9:DC:E9:AF
+
+
 
 # Progress Update
 1.  I have a simple app that collects accelerometer data and displays it to the screen, along with a clock, as shown below. 
