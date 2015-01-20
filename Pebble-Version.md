@@ -39,16 +39,26 @@ After this you can install apps directly to the pebble using
 
 
 # Sampling System Design
+
+## What are we trying to detect
+To detect a tonic-clonic seizure, I think I am looking for movement in the 5-10 Hz frequency range for several seconds.   
+I do not know the axis of the movement, so will have to just combine the 3 acceleration readings into a single value.
+A secondary objective could be to detect breathing related movements, which will probably be in the 0.1-0.2 Hz range.
+
+## Sampling System
+The Pebble watch has a 3 axis accelerometer, which we can sample at 10, 25 or 100 Hz.   The accelerometer detects the acceleration due to gravity, so one value is always around 980 mg, even with the device stationary.
+
+## FFT Design
 Based on a handy FFT summary by [National Instruments](http://zone.ni.com/reference/en-XX/help/372416B-01/svtconcepts/fft_funda/).
 
-## Frequency Resolution
+### Frequency Resolution
 The frequency resolution (frequency range covered by each fft output data point) is 1/T, where T is the sample acquisition time.   
 
 This means if we collect samples for 1 sec, our output will be in 1Hz steps.   If we collect for 10 sec we will have 0.1Hz steps.   For this application, to collect seizure type movements, 1Hz is probably enough, but if we want to detect breathing movements too, we probably want higher resolution so that we can detect sub 1Hz frequency movements.
 
 So, if we have enough memory, we will collect 10 seconds worth of data into a rolling buffer, but analyse it every second while we are testing to see what we can detect.
 
-## Maximum Frequency
+### Maximum Frequency
 The maximum frequency detectable by FFT f_max is 1/fs, where fs is the sampling frequency.  On the pebble we have three frequencies to choose from:
 * 10 Hz - this would give f_max = 5 Hz.   I suspect this is not good enough - I think a tonic-clonic seizure will give us movement in the 5-10 Hz range.
 * 25 Hz - would give f_max = 12.5 Hz - this will probably be good enough for us, but if some human movement is over 12.5 Hz, we will get artifacts appearing in the lower frequency bins, which may confuse us.
