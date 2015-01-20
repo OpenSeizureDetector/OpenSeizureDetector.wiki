@@ -57,3 +57,10 @@ The maximum frequency detectable by FFT f_max is 1/fs, where fs is the sampling 
 
 ## Design Summary
 Collect data for 10 seconds.   Ideally use 100 Hz sampling frequency, but if this proves to be too memory intensive, fall back to 25 Hz sampling frequency, which will probably be ok.
+
+## Expected Results
+At 100 Hz sample frequency, collecting data for 10 seconds (=1000 samples), the frequency resolution will be 0.1 Hz.
+This means that the expected 5-10 Hz movement due to a seizure will occur in output bins 50-100.
+Breathing related movements at say 0.1-0.2 Hz will be in output bins 1 and 2.
+
+We expect to have a very high DC signal (=output bin 0) because the accelerometer detects the acceleration due to gravity which is a constant significant signal upon which the movement is imposed.   Given a small amount of noise, the DC signal will be smeared over several bins, which means that the breathing related movement will be swamped.   To detect that we will need to sample for a longer period (but we will not need to sample at 100 Hz).
