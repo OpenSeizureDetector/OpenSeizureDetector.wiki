@@ -23,18 +23,29 @@ After this you can install apps directly to the pebble using
 
 >   pebble install --pebble_id 00:17:E9:DC:E9:AF
 
-
+Direct bluetooth connection seems a bit unreliable though - it will fail if there is a phone connected to the pebble, and sometimes I need to switch the pebble bluetooth off and on a again to get it to work.
 
 # Progress Update
-1.  I have a simple app that collects accelerometer data and displays it to the screen, along with a clock, as shown below. 
+The bits that work (as of 29 Jan 2015) are:
+## Pebble App
+1. Collects accelerometer data
+2. Periodically performs an FFT to give us a frequency spectrum - analysis as per description below.
+3. Calculates the spectrum power within a given region of interest (frequency range).
+4. If spectrum power exceeds a threshold for a given time a warning or alarm is displayed on the pebble screen.
+5. Pebble will send data to a phone app periodically for display or alarm annunciation.
+
+## Phone App
+1. Receives data from pebble app and displays it on a screen.
+2. Pressing a button will send a message back to the pebble.
+ 
 ![](https://raw.githubusercontent.com/jones139/OpenSeizureDetector/master/pebble_version/screenshot_1.png)
 
 # Next Steps
-1.  Design a suitable sampling arrangement to give us the frequency range and resolution we need (see below)
-1.  Get it to collect accelerometer data time series for a specified period (by appending collected samples to a buffer).
-2.  Find a suitable FFT library to do fourier transforms (the one in my Arduino version used AVR assembly language so won't work!).
-3.  Port the detection logic from the arduino one to this version to see how it works.
-4.  Sort out a way of raising alarms - initial version may use an arduino mobile phone because the Pebble SDK is set up to do that.
+1.  Allow user to specify analysis settings from the Android App, to make tuning the system easier.
+2.  Make the Android App raise a visual and audible alarm if the Pebble goes into warning or alarm state.
+3.  Make Android App log events to help with tuning.
+4.  Make Android App act as a web server, so our existing Benja-TVs can connect to it to display the
+    analysis results.
 5.  Try to persuade Benjamin to wear it....
 
 
